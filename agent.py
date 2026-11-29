@@ -21,8 +21,7 @@ import signal
 import sys
 from pathlib import Path
 
-from google import genai
-from google.genai import types
+from groq import Groq
 import schedule
 
 # ─── Config ───────────────────────────────────────────────────────────────────
@@ -50,12 +49,12 @@ logging.basicConfig(
 log = logging.getLogger("LifeAdminAgent")
 
 # ─── Gemini setup ─────────────────────────────────────────────────────────────
-API_KEY = os.getenv("GEMINI_API_KEY")
+API_KEY = os.getenv("GROQ_API_KEY")
 if not API_KEY:
-    log.error("GEMINI_API_KEY not set. Copy .env.example to .env and fill it in.")
+    log.error("GROQ_API_KEY not set. Get a free key at https://console.groq.com")
     sys.exit(1)
 
-client = genai.Client(api_key=API_KEY)
+client = Groq(api_key=API_KEY)
 
 # ─── Kill-switch handler ───────────────────────────────────────────────────────
 _running = True
@@ -90,12 +89,13 @@ def load_tasks() -> list[dict]:
 def ask_gemini(prompt: str, attempt: int = 1) -> str:
     """Call Gemini with retry logic. Returns response text."""
     try:
-        log.info(f"🤖 Calling Gemini (attempt {attempt})...")
-        response = client.models.generate_content(
-            model="gemini-3.8-flash",
-            contents=prompt,
+        log.info(f"🤖 Calling Groq (attempt {attempt})...")
+        response = client.chat.completions.create(
+            model="llama-3.3-70b-versatile",
+            messages=[{"role": "user", "content": prompt}],
+            max_tokens=600,
         )
-        return response.text.strip()
+        return response.choices[0].message.content.strip()
     except Exception as e:
         if attempt < MAX_RETRIES:
             wait = 2 ** attempt
