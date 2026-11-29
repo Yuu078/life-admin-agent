@@ -1,0 +1,40 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Pay electricity bill",
+      "category": "finance",
+      "due": "2026-11-29",
+      "priority": "high",
+      "estimated_minutes": 10,
+      "notes": "Late fee applies after today"
+    },
+    {
+      "id": 2,
+      "title": "Submit report to manager",
+      "category": "work",
+      "due": "2026-11-28",
+      "priority": "critical",
+      "estimated_minutes": 60,
+      "notes": "OVERDUE — was due yesterday"
+    },
+    {
+      "id": 3,
+      "title": "Schedule dentist appointment",
+      "category": "health",
+      "due": "2026-12-05",
+      "priority": "medium",
+      "estimated_minutes": 5,
+      "notes": ""
+    },
+    {
+      "id": 4,
+      "title": "Renew passport",
+      "category": "admin",
+      "due": "2026-12-20",
+      "priority": "medium",
+      "estimated_minutes": 120,
+      "notes": "Waiting for photo — blocked"
+    }
+  ]
+}

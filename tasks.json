@@ -1,0 +1,76 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Pay electricity bill",
+      "category": "finance",
+      "due": "2026-11-29",
+      "priority": "high",
+      "estimated_minutes": 10,
+      "notes": "Late fee applies after today"
+    },
+    {
+      "id": 2,
+      "title": "Call dentist to reschedule appointment",
+      "category": "health",
+      "due": "2026-11-30",
+      "priority": "medium",
+      "estimated_minutes": 5,
+      "notes": "Current appointment is Dec 5"
+    },
+    {
+      "id": 3,
+      "title": "Submit hackathon project",
+      "category": "work",
+      "due": "2026-11-30",
+      "priority": "critical",
+      "estimated_minutes": 120,
+      "notes": "Agentware 2026 — deadline 01:00 WIB"
+    },
+    {
+      "id": 4,
+      "title": "Renew vehicle registration",
+      "category": "admin",
+      "due": "2026-12-15",
+      "priority": "medium",
+      "estimated_minutes": 45,
+      "notes": "Waiting for insurance document first"
+    },
+    {
+      "id": 5,
+      "title": "Buy groceries",
+      "category": "personal",
+      "due": "2026-11-29",
+      "priority": "medium",
+      "estimated_minutes": 30,
+      "notes": "Need: eggs, rice, cooking oil, shampoo"
+    },
+    {
+      "id": 6,
+      "title": "Reply to job application email",
+      "category": "work",
+      "due": "2026-11-29",
+      "priority": "high",
+      "estimated_minutes": 15,
+      "notes": "Received 2 days ago — getting late"
+    },
+    {
+      "id": 7,
+      "title": "Back up laptop files",
+      "category": "admin",
+      "due": "2026-12-01",
+      "priority": "low",
+      "estimated_minutes": 20,
+      "notes": "Use external drive"
+    },
+    {
+      "id": 8,
+      "title": "Read 20 pages of current book",
+      "category": "personal",
+      "due": null,
+      "priority": "low",
+      "estimated_minutes": 30,
+      "notes": "No hard deadline, just a habit goal"
+    }
+  ]
+}
