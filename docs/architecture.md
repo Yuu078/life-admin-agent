@@ -12,11 +12,11 @@ The agent must work without any human in the loop after the initial `python agen
 
 ```
 ┌─────────────────────────────────────────────────────┐
-│                   agent.py (main loop)               │
+│                   agent.py (main loop)              │
 │                                                     │
 │  ┌──────────┐    ┌──────────────┐    ┌───────────┐  │
-│  │ tasks.   │───▶│ build_prompt │───▶│  Gemini   │  │
-│  │ json     │    │  ()          │    │  API      │  │
+│  │ tasks.   │───▶│  analyze()   │───▶│  build_   │  │
+│  │ json     │    │  rule engine │    │  report() │  │
 │  └──────────┘    └──────────────┘    └─────┬─────┘  │
 │                                            │        │
 │  ┌──────────┐    ┌──────────────┐          │        │
@@ -24,10 +24,10 @@ The agent must work without any human in the loop after the initial `python agen
 │  │ *.md     │    │  ()          │                   │
 │  └──────────┘    └──────────────┘                   │
 │                                                     │
-│  ┌────────────────────────────────────────────────┐  │
-│  │  schedule loop (every 60 min)                  │  │
-│  │  Kill switch: STOP file | SIGINT | SIGTERM      │  │
-│  └────────────────────────────────────────────────┘  │
+│  ┌────────────────────────────────────────────────┐ │
+│  │  schedule loop (every 60 min)                  │ │
+│  │  Kill switch: STOP file | SIGINT | SIGTERM     │ │
+│  └────────────────────────────────────────────────┘ │
 └─────────────────────────────────────────────────────┘
 ```
 
@@ -38,9 +38,9 @@ The agent must work without any human in the loop after the initial `python agen
 | Feature | Implementation |
 |---------|---------------|
 | Scheduled execution | `schedule` library — runs every N minutes |
-| Retry on API failure | Exponential backoff, max 3 attempts |
+| Offline-first reliability | Rule-based scoring engine — no external API keys or quotas |
 | Kill switch (file) | Checks for `STOP` file each loop tick |
-| Kill switch (signal) | SIGINT / SIGTERM handler sets `_running = False` |
+| Kill switch (signal) | `SIGINT` / `SIGTERM` handler sets `_running = False` |
 | Malformed input | JSON errors caught, agent continues with empty list |
 | Full trace | All events logged to `logs/agent.log` with timestamps |
 
@@ -62,17 +62,15 @@ The agent must work without any human in the loop after the initial `python agen
 
 ---
 
-## AI Prompt Design
+## Priority Scoring & Report Design
 
-The prompt asks Gemini to output 6 sections in one call:
-1. Urgent today (overdue / due today)
+`score_task()` and `analyze()` classify tasks deterministically into 6 report sections:
+1. Urgent today (overdue / due today, excluding blocked tasks)
 2. Full priority ranking with reasons
-3. Quick wins (<15 min)
-4. Blocked tasks
+3. Quick wins (`estimated_minutes <= 15`, excluding blocked tasks)
+4. Blocked / waiting tasks (detected from `notes`)
 5. 3-step action plan for right now
-6. Motivational note
-
-Capped at 400 words to keep output scannable.
+6. Motivational summary note
 
 ---
 

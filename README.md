@@ -3,37 +3,37 @@
 > **Agentware 2026 — Track: Life Admin**  
 > *"Build an Agent You Can Walk Away From"*
 
-An autonomous AI agent that manages your daily to-do list without you having to touch it. Set it and forget it — it runs on a schedule, analyzes your tasks with Gemini AI, spots deadlines and quick wins, and saves a crisp action-plan report every hour.
+An autonomous agent that manages your daily to-do list without you having to touch it. Set it and forget it — it runs on a schedule, analyzes your tasks with a built-in rule-based priority engine (no external API key required), spots deadlines and quick wins, and saves a crisp action-plan report every hour.
 
 ---
 
 ## 🎯 What It Does
 
 - **Loads** tasks from a simple `tasks.json` file
-- **Analyzes** them with Gemini 1.5 Flash — urgency, priority, quick wins, blockers
+- **Analyzes** them locally with a deterministic rule-based scoring engine — urgency, priority, quick wins, blockers
 - **Generates** a markdown action-plan report (saved to `logs/`)
 - **Runs autonomously** every 60 minutes via `schedule`
 - **Kill switch** — create a file named `STOP` in the folder, or press Ctrl+C
 
-No server, no database, no dashboard needed. Just Python + Gemini API.
+No server, no database, no external API key needed. Just Python + `schedule`.
 
 ---
 
 ## 🏗️ Architecture
 
 ```
-tasks.json  ──▶  agent.py  ──▶  Gemini API
-                    │               │
-                    ▼               ▼
-              schedule loop    AI analysis
-                    │               │
-                    └───────────────▶  logs/report_YYYYMMDD_HHMMSS.md
+tasks.json  ──▶  agent.py  ──▶  Rule-Based Scoring Engine
+                    │                       │
+                    ▼                       ▼
+              schedule loop          urgency & quick wins
+                    │                       │
+                    └───────────────────────▶  logs/report_YYYYMMDD_HHMMSS.md
 ```
 
 **Autonomy features:**
-- Retry logic (exponential backoff, 3 attempts)
-- Graceful error handling on malformed JSON or API failures
-- Kill switch via `STOP` flag file or OS signals (SIGINT/SIGTERM)
+- Zero external API dependencies — never fails on rate limits, expired keys, or network outages
+- Graceful error handling on missing or malformed `tasks.json`
+- Kill switch via `STOP` flag file or OS signals (`SIGINT`/`SIGTERM`)
 - Full execution trace in `logs/agent.log`
 
 ---
@@ -42,37 +42,25 @@ tasks.json  ──▶  agent.py  ──▶  Gemini API
 
 ### 1. Prerequisites
 - Python 3.10+
-- A free [Gemini API key](https://aistudio.google.com/app/apikey)
 
 ### 2. Install
 ```bash
-git clone https://github.com/YOUR_USERNAME/life-admin-agent
+git clone https://github.com/Yuu078/life-admin-agent
 cd life-admin-agent
 pip install -r requirements.txt
 ```
 
-### 3. Configure
-```bash
-copy .env.example .env
-# Open .env and paste your Gemini API key
-```
-
-### 4. Add your tasks
+### 3. Add your tasks
 Edit `tasks.json` — add your own tasks in the same format.
 
-### 5. Run
+### 4. Run
 ```bash
-# Windows
-set GEMINI_API_KEY=your_key_here
 python agent.py
-
-# Or with .env (using python-dotenv)
-python -c "from dotenv import load_dotenv; load_dotenv()" && python agent.py
 ```
 
 The agent runs immediately, then every 60 minutes automatically.
 
-### 6. Stop the agent
+### 5. Stop the agent
 - Press `Ctrl+C`, **or**
 - Create a file named `STOP` in the project folder
 
@@ -135,7 +123,7 @@ life-admin-agent/
 ## 📋 Submission Info
 
 - **Track**: Life Admin
-- **Stack**: Python 3.11, Gemini 1.5 Flash, `schedule`, `python-dotenv`
+- **Stack**: Python 3.11, `schedule`
 - **Open source**: MIT License
 - **Demo**: [link to video]
 
