@@ -35,11 +35,15 @@ CHECK_INTERVAL_MIN = 60                    # how often the agent runs (minutes)
 MAX_RETRIES = 3
 
 # ─── Logging ──────────────────────────────────────────────────────────────────
+# Force UTF-8 on Windows terminal to handle emoji/unicode in log messages
+if sys.stdout.encoding != "utf-8":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
     handlers=[
-        logging.FileHandler(LOG_FILE),
+        logging.FileHandler(LOG_FILE, encoding="utf-8"),
         logging.StreamHandler(sys.stdout),
     ],
 )
